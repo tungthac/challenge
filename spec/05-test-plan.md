@@ -2,6 +2,8 @@
 
 Every requirement in `01-requirements.md` maps to at least one test. Test framework: **Vitest + @testing-library/react + @testing-library/user-event**.
 
+**Status:** all 13 matrix tests + 3 bonus tests implemented and passing (**16 / 16**, 100% statement and branch coverage on `PinButton.tsx`). Last verified by `npm run test:coverage`.
+
 ## Traceability matrix
 
 | Test ID | Requirement | What it verifies |
@@ -19,6 +21,14 @@ Every requirement in `01-requirements.md` maps to at least one test. Test framew
 | T-3.1   | Req 3 (Hover)      | Hovering the button does NOT fire `onPinned` or `onUnpinned` (hover is cosmetic only). |
 | T-4.1   | Req 4 (Theme)      | Component renders a CSS Module class — visual theme is verified manually via the playground (jsdom cannot reliably evaluate `prefers-color-scheme`). |
 | T-A1    | a11y               | Uses a native `<button>` with `aria-pressed` reflecting state; default `aria-label` flips between "Pin" and "Unpin"; pressing Enter triggers toggle. |
+
+## Bonus tests (added during self-review)
+
+| Test description | Why it was added |
+|------------------|------------------|
+| Controlled mode + responsive parent: events fire exactly once per click (no double-fire) | Guards the controlled-mode contract end-to-end: user clicks → event fires → parent flips prop → event must NOT fire a second time. |
+| Custom `className` is appended to the host element | Covers the styling-customisation branch, brings branch coverage to 100%. |
+| Custom `aria-label` overrides the default on both pinned and unpinned states | Validates the accessibility-customisation path the API documents. |
 
 ## What is intentionally NOT unit-tested
 
