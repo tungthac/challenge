@@ -5,6 +5,12 @@ Currently ships:
 
 - **`PinButton`** — Challenge #1. Pin / unpin toggle with visibility control, hover feedback, and auto light/dark theme.
 
+## Live demo
+
+**[https://challenge-app-rosy.vercel.app/](https://challenge-app-rosy.vercel.app/)**
+
+The link above is a deployed playground. Click the pin button to toggle its state, use the side panels to test visibility and programmatic (controlled) state changes, watch the event log, and switch your OS theme to see automatic dark mode in action.
+
 The `spec/` folder is the **source of truth** — read it before touching code.
 
 ## Stack
@@ -44,7 +50,7 @@ challenge-app/
 │   │   └── PinButton/
 │   │       ├── PinButton.tsx
 │   │       ├── PinButton.module.css
-│   │       ├── PinButton.test.tsx   ← 14 tests, all map to spec/05-test-plan.md
+│   │       ├── PinButton.test.tsx   ← 16 tests, all map to spec/05-test-plan.md
 │   │       ├── icons.tsx
 │   │       ├── types.ts
 │   │       └── index.ts             ← public entry point
